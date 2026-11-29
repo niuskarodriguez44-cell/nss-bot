@@ -1,0 +1,61 @@
+name: CubanBot companion APK
+
+# Builds the official OpenMausBot Android companion (branch android-release/v1.5.0,
+# Apache-2.0) into an installable debug APK, and commits it back to `builds/`
+# so a machine with a slow link can fetch it over git instead of downloading a
+# whole Android toolchain.
+on:
+  push:
+    branches: [android-companion]
+    paths-ignore:
+      - 'builds/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+
+      - name: Accept licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Keep the APK on the branch
+        run: |
+          set -e
+          mkdir -p builds
+          cp android/app/build/outputs/apk/debug/app-debug.apk builds/cubanbot-companion-1.5.0-debug.apk
+          ls -l builds
+          git config user.name 'cubanbot-ci'
+          git config user.email 'cubanbot-ci@users.noreply.github.com'
+          git add builds
+          git commit -m "ci: companion apk ${GITHUB_SHA::7} [skip ci]" || echo 'nothing to commit'
+          git push origin HEAD:android-companion
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubanbot-companion-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
