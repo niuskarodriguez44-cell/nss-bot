@@ -3,6 +3,7 @@ import { Composition, Still } from "remotion";
 import { SkillExplainer } from "./SkillExplainer";
 import { FPS, TOTAL_FRAMES } from "./timeline";
 import { AgentPlanner } from "./agent/AgentPlanner";
+import { CubanBotGhibli, GHIBLI_TOTAL } from "./ghibli/CubanBotGhibli";
 import { CubanBotVertical } from "./vertical/CubanBotVertical";
 import { TOTAL as VERT_TOTAL } from "./vertical/theme";
 import { CubanBotLaunch } from "./cubanbot/CubanBotLaunch";
@@ -31,6 +32,14 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         fps={FPS}
         durationInFrames={AGENT_TOTAL}
+      />
+      <Composition
+        id="CubanBotGhibli"
+        component={CubanBotGhibli}
+        width={1920}
+        height={1080}
+        fps={FPS}
+        durationInFrames={GHIBLI_TOTAL}
       />
       <Composition
         id="CubanBotVertical"

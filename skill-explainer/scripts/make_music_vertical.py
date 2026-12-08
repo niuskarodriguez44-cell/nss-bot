@@ -54,7 +54,7 @@ def section(t0, t1, chords, *, padv=0.2, arp=0.0, bassv=0.0, drums=0, bells=0.0,
 
 
 def riser(t0, d, v=0.12):
-    x = tt(d)
+    x = np.arange(int(d * SR)) / SR
     y = np.random.default_rng(3).standard_normal(len(x)) * (x / d) ** 2 * v
     place(buf, y, t0)
 
@@ -88,7 +88,7 @@ section(T[7], DUR, [C], padv=0.26, arp=0.2, bassv=0.3, bells=0.18)
 
 buf = reverb(buf, wet=0.25)
 buf = buf / (np.max(np.abs(buf)) + 1e-9) * 0.9
-buf *= np.minimum(1, (DUR - tt(n)) / 1.5)[:, None]
+buf *= np.minimum(1, (DUR - np.arange(n) / SR) / 1.5)[:, None]
 out = os.path.join(os.path.dirname(HERE), "public", "vertical", "musica.mp3")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 to_mp3(buf, out)
