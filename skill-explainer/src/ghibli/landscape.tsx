@@ -479,9 +479,7 @@ export const Valley: React.FC<{
           {NEAR_BANK.map((d, i) => (
             <Wash key={i} d={d} color={ramp(NEAR, tod)} alpha={0.55} />
           ))}
-          {house ? (
-            <Bohio x={980} base={800} night={dusk} glow={glow} />
-          ) : null}
+          {house ? <Bohio x={980} base={800} night={dusk} glow={glow} /> : null}
           {PALMS.map((p, i) => (
             <Palm
               key={i}
