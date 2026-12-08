@@ -813,7 +813,7 @@ export const P17Done: React.FC<S> = ({ dur }) => {
     >
       <Room frame={f + 300} night={0.85} screen="done" windowTod={3} />
       {ALL.map((k, i) => {
-        const x = 930 + i * 78;
+        const x = 860 + i * 70;
         const y = 606 + Math.sin(f / 12 + i) * 4;
         return (
           <div key={k} style={{ position: "absolute", left: x, top: y }}>
